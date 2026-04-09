@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Feedback Frontend
 
-## Getting Started
+Next.js frontend for the Feedback SaaS app.
 
-First, run the development server:
+## Local Setup
+
+1. Install dependencies.
+2. Copy environment variables.
+3. Run the dev server.
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Required in .env.local or your hosting provider:
 
-## Learn More
+- NEXT_PUBLIC_API_URL: Backend base API URL, for example https://api.yourdomain.com/api
+- NEXT_PUBLIC_APP_URL: Public frontend URL, for example https://yourdomain.com
 
-To learn more about Next.js, take a look at the following resources:
+Share links and QR in the admin dashboard are generated from NEXT_PUBLIC_APP_URL.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm run start
+```
 
-## Deploy on Vercel
+## Deploy Checklist
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Deploy backend on Render first and verify /health responds with 200.
+2. Set NEXT_PUBLIC_API_URL to backend /api URL.
+3. Set NEXT_PUBLIC_APP_URL to your final frontend domain.
+4. Redeploy frontend after env changes.
+5. Verify admin dashboard share link opens a working feedback URL.
+6. Verify QR scan opens the same URL.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Example backend URL:
+
+- https://your-backend.onrender.com
+
+## Common Runtime Issue
+
+If npm run dev says another Next.js dev server is already running, stop the old process shown in the error:
+
+```bash
+taskkill /PID <pid> /F
+```
