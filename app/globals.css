@@ -163,6 +163,75 @@ html[data-theme="dark"] .input-premium {
   animation: toastIn 320ms ease both;
 }
 
+.app-boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 18% 15%, rgba(14, 165, 233, 0.2), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.18), transparent 40%),
+    linear-gradient(140deg, rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0.8));
+  backdrop-filter: blur(12px);
+}
+
+.app-boot-card {
+  width: min(92vw, 420px);
+  border-radius: 1.5rem;
+  padding: 2.2rem 2rem;
+  text-align: center;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-soft);
+}
+
+.app-boot-title {
+  font-family: var(--font-sora), "Segoe UI", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.app-boot-bars {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.app-boot-bar {
+  width: 0.55rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  animation: bootPulse 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.app-boot-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.app-boot-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.app-boot-bar:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.app-boot-message {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.app-boot-content {
+  filter: blur(1px) saturate(0.95);
+}
+
 .skeleton-shimmer {
   position: relative;
   overflow: hidden;
@@ -211,6 +280,28 @@ html[data-theme="dark"] .input-premium {
 @keyframes shimmer {
   to {
     transform: translateX(100%);
+  }
+}
+
+@keyframes bootPulse {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-boot-bar {
+    animation: none;
+  }
+
+  .app-boot-content {
+    filter: none;
   }
 }
 
